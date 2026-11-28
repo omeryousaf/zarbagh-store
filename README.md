@@ -28,7 +28,7 @@ Live site: [https://zarbaghpk.com/](https://zarbaghpk.com/) (GitHub Pages custom
 
 Pushes to `main` build a static export on GitHub Actions and deploy to Pages. If the site is 404, open the repo **Settings → Pages** and set **Source** to **GitHub Actions**.
 
-To enable **Send to Zarbagh on WhatsApp**, set the repo secret `NEXT_PUBLIC_ZARBAGH_WHATSAPP` (digits with country code, e.g. `923001234567`) and locally `NEXT_PUBLIC_ZARBAGH_WHATSAPP` in `.env.local`. Without it, Place order still builds the packing slip.
+**Send to Zarbagh on WhatsApp** opens `wa.me/923424044000` with the packing slip already typed. Override with `NEXT_PUBLIC_ZARBAGH_WHATSAPP` in `.env.local` or as a GitHub Actions secret (digits with country code, no plus).
 
 ## What this slice includes
 

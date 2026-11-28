@@ -141,8 +141,10 @@ export function formatOrderMessage(order: PlacedOrder): string {
   return lines.join("\n");
 }
 
-export function shopWhatsAppDigits(): string | null {
-  const raw = process.env.NEXT_PUBLIC_ZARBAGH_WHATSAPP ?? "";
+/** Public packing-table WhatsApp. Override with NEXT_PUBLIC_ZARBAGH_WHATSAPP. */
+export const DEFAULT_SHOP_WHATSAPP = "923424044000";
+
+function digitsFromWhatsApp(raw: string): string | null {
   let digits = raw.replace(/\D/g, "");
   if (digits.length === 11 && digits.startsWith("0")) {
     digits = `92${digits.slice(1)}`;
@@ -151,6 +153,13 @@ export function shopWhatsAppDigits(): string | null {
     return null;
   }
   return digits;
+}
+
+export function shopWhatsAppDigits(): string | null {
+  return (
+    digitsFromWhatsApp(process.env.NEXT_PUBLIC_ZARBAGH_WHATSAPP ?? "") ??
+    digitsFromWhatsApp(DEFAULT_SHOP_WHATSAPP)
+  );
 }
 
 export function orderWhatsAppUrl(order: PlacedOrder): string | null {
