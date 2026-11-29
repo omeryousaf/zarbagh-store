@@ -185,41 +185,42 @@ export function Storefront({ products }: StorefrontProps) {
   }
 
   return (
-    <div className="flex min-h-full flex-col">
+    <div className="flex min-h-full flex-col lg:h-dvh">
       <SiteHeader cartCount={itemCount} />
 
-      <main className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-stretch">
-        <div className="bg-paper">
-          <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-10 sm:px-8 lg:ml-auto lg:mr-0 lg:max-w-3xl lg:pr-8">
-            <section className="flex flex-col gap-3">
-              <p className="text-sm text-muted-foreground">Catalogue</p>
-              <h1 className="text-3xl font-semibold tracking-tight">
-                Shop kinnow crates and kilos.
-              </h1>
-              <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-                Prices in Pakistani rupees. Pack a crate, add a delivery point,
-                and send the packing slip on WhatsApp. No payment is taken on
-                this site — Zarbagh confirms before the fruit leaves Bhalwal.
-              </p>
-            </section>
+      <main className="flex min-h-0 flex-1 flex-col lg:overflow-hidden">
+        <div className="flex min-h-0 flex-1 flex-col lg:mx-auto lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_24rem] lg:overflow-hidden">
+          <div className="bg-paper lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-10 sm:px-8 lg:max-w-none">
+              <section className="flex flex-col gap-3">
+                <p className="text-sm text-muted-foreground">Catalogue</p>
+                <h1 className="text-3xl font-semibold tracking-tight">
+                  Shop kinnow crates and kilos.
+                </h1>
+                <p className="max-w-2xl text-base leading-7 text-muted-foreground">
+                  Prices in Pakistani rupees. Pack a crate, add a delivery point,
+                  and send the packing slip on WhatsApp. No payment is taken on
+                  this site — Zarbagh confirms before the fruit leaves Bhalwal.
+                </p>
+              </section>
 
-            <section id="catalog" className="grid gap-6 sm:grid-cols-2">
-              {products.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  onAdd={addToCart}
-                />
-              ))}
-            </section>
+              <section id="catalog" className="grid gap-6 sm:grid-cols-2">
+                {products.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onAdd={addToCart}
+                  />
+                ))}
+              </section>
+            </div>
           </div>
-        </div>
 
-        <aside
-          id="order"
-          className="bg-background px-6 py-10 sm:px-8 lg:px-6"
-        >
-          <div className="flex flex-col gap-4 lg:sticky lg:top-20">
+          <aside
+            id="order"
+            className="bg-background px-6 py-10 sm:px-8 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:px-6"
+          >
+            <div className="flex flex-col gap-4">
             <Card className="bg-paper">
               <CardHeader>
                 <CardTitle>Your cart</CardTitle>
@@ -284,6 +285,7 @@ export function Storefront({ products }: StorefrontProps) {
             </Card>
           </div>
         </aside>
+        </div>
       </main>
 
       <SiteFooter />
