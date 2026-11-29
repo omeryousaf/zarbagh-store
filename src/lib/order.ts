@@ -32,12 +32,6 @@ export const SETTLE_OPTIONS = [
     sentence:
       "Bank transfer — Zarbagh will send account details on WhatsApp before dispatch.",
   },
-  {
-    id: "whatsapp",
-    label: "Confirm on WhatsApp",
-    sentence:
-      "Confirm on WhatsApp — Zarbagh will call or message this number to confirm qty, day, and payment.",
-  },
 ] as const;
 
 export type SettleId = (typeof SETTLE_OPTIONS)[number]["id"];
