@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -135,6 +135,7 @@ export function ShippingPage() {
       setTab(tabFromHash(window.location.hash));
     }
     sync();
+    window.scrollTo(0, 0);
     window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", sync);
     return () => {
@@ -142,6 +143,16 @@ export function ShippingPage() {
       window.removeEventListener("popstate", sync);
     };
   }, []);
+
+  function selectTab(event: MouseEvent<HTMLAnchorElement>, id: TabId) {
+    event.preventDefault();
+    event.stopPropagation();
+    setTab(id);
+    const next = `#${id}`;
+    if (window.location.hash !== next) {
+      window.history.pushState(null, "", next);
+    }
+  }
 
   return (
     <div className="flex min-h-full flex-col">
@@ -155,7 +166,7 @@ export function ShippingPage() {
             <div
               role="tablist"
               aria-label="Shipping and returns"
-              className="flex flex-wrap gap-x-6 gap-y-2 border-b border-border/80"
+              className="flex h-11 flex-nowrap items-end gap-x-6 border-b border-border/80"
             >
               {TABS.map((item) => {
                 const selected = tab === item.id;
@@ -168,12 +179,12 @@ export function ShippingPage() {
                     aria-selected={selected}
                     aria-controls={`${item.id}-panel`}
                     tabIndex={selected ? 0 : -1}
-                    onClick={() => setTab(item.id)}
+                    onClick={(event) => selectTab(event, item.id)}
                     className={cn(
-                      "scroll-mt-24 border-b-2 pb-3 text-sm tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orchard",
+                      "inline-flex h-11 items-end border-b-2 pb-3 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orchard",
                       selected
-                        ? "border-orchard font-semibold text-orchard"
-                        : "border-transparent font-medium text-muted-foreground hover:text-orchard",
+                        ? "border-orchard text-orchard"
+                        : "border-transparent text-muted-foreground hover:text-orchard",
                     )}
                   >
                     {item.label}
