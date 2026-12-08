@@ -9,6 +9,7 @@ import {
 } from "@/components/checkout-form";
 import { CartPanel } from "@/components/cart-panel";
 import { OrderSuccess } from "@/components/order-success";
+import { KinnowBoxCard } from "@/components/kinnow-box-card";
 import { ProductCard } from "@/components/product-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -36,7 +37,7 @@ import {
   type CartLine,
   type PlacedOrder,
 } from "@/lib/order";
-import { getProduct, type Product } from "@/lib/products";
+import { getProduct, isBoxProduct, type Product } from "@/lib/products";
 
 const emptyForm: CheckoutValues = {
   name: "",
@@ -74,6 +75,8 @@ export function Storefront({ products }: StorefrontProps) {
 
   const itemCount = lines.reduce((sum, line) => sum + line.qty, 0);
   const total = useMemo(() => cartTotal(lines), [lines]);
+  const boxProducts = products.filter(isBoxProduct);
+  const otherProducts = products.filter((product) => !isBoxProduct(product));
 
   function addToCart(productId: string, qty: number) {
     setOrder(null);
@@ -205,7 +208,8 @@ export function Storefront({ products }: StorefrontProps) {
               </section>
 
               <section id="catalog" className="grid gap-6 sm:grid-cols-2">
-                {products.map((product) => (
+                <KinnowBoxCard products={boxProducts} onAdd={addToCart} />
+                {otherProducts.map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
