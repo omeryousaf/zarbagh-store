@@ -60,6 +60,10 @@ export function Storefront({ products }: StorefrontProps) {
   const [form, setForm] = useState<CheckoutValues>(emptyForm);
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [order, setOrder] = useState<PlacedOrder | null>(null);
+  const [highlight, setHighlight] = useState<{
+    productId: string;
+    at: number;
+  } | null>(null);
 
   useEffect(() => {
     setLines(readStoredCart());
@@ -73,6 +77,14 @@ export function Storefront({ products }: StorefrontProps) {
     writeStoredCart(lines);
   }, [cartReady, lines]);
 
+  useEffect(() => {
+    if (!highlight) {
+      return;
+    }
+    const timer = window.setTimeout(() => setHighlight(null), 2500);
+    return () => window.clearTimeout(timer);
+  }, [highlight]);
+
   const itemCount = lines.reduce((sum, line) => sum + line.qty, 0);
   const total = useMemo(() => cartTotal(lines), [lines]);
   const boxProducts = products.filter(isBoxProduct);
@@ -81,6 +93,7 @@ export function Storefront({ products }: StorefrontProps) {
   function addToCart(productId: string, qty: number) {
     setOrder(null);
     setErrors({});
+    setHighlight({ productId, at: Date.now() });
     setLines((current) => {
       const existing = current.find((line) => line.productId === productId);
       if (!existing) {
@@ -103,6 +116,9 @@ export function Storefront({ products }: StorefrontProps) {
   }
 
   function removeLine(productId: string) {
+    setHighlight((current) =>
+      current?.productId === productId ? null : current,
+    );
     setLines((current) =>
       current.filter((line) => line.productId !== productId),
     );
@@ -240,6 +256,8 @@ export function Storefront({ products }: StorefrontProps) {
                 {order ? null : (
                   <CartPanel
                     lines={lines}
+                    highlightedId={highlight?.productId}
+                    highlightAt={highlight?.at}
                     onQtyChange={setLineQty}
                     onRemove={removeLine}
                   />
