@@ -108,7 +108,13 @@ export function KinnowBoxCard({ products, onAdd }: KinnowBoxCardProps) {
                     "focus-visible:ring-3 focus-visible:ring-ring/50",
                     isSelected && "ring-2 ring-primary",
                   )}
-                  onClick={() => setSelectedId(product.id)}
+                  onClick={() => {
+                    if (product.id === selectedId) {
+                      return;
+                    }
+                    setSelectedId(product.id);
+                    setQty(MIN_QTY);
+                  }}
                 >
                   <img
                     src={product.image.src}
