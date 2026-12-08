@@ -210,7 +210,7 @@ export function Storefront({ products }: StorefrontProps) {
           <div className="bg-paper lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-10 sm:px-8 lg:max-w-none">
               <section className="flex flex-col gap-3">
-                <p className="text-sm text-muted-foreground">Catalogue</p>
+                <p className="text-sm text-muted-foreground">Catalog</p>
                 <h1 className="text-3xl font-semibold tracking-tight">
                   Shop kinnow boxes.
                 </h1>

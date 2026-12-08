@@ -50,7 +50,7 @@ export function CartPanel({
         <ShoppingBasket />
         <AlertTitle>Your crate is empty</AlertTitle>
         <AlertDescription>
-          Add a kinnow box from the catalogue. Quantity is set on the pack,
+          Add a kinnow box from the catalog. Quantity is set on the pack,
           then you can change it here before checkout.
         </AlertDescription>
       </Alert>

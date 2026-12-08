@@ -154,7 +154,7 @@ export function LandingPage() {
             </p>
           </div>
           <Button size="lg" className="h-12 px-6 text-base" asChild>
-            <Link href="/shop">Shop the catalogue</Link>
+            <Link href="/shop">Shop the catalog</Link>
           </Button>
         </div>
       </section>
