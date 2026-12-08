@@ -69,7 +69,7 @@ export function KinnowBoxCard({ products, onAdd }: KinnowBoxCardProps) {
           <div className="flex w-full flex-col gap-3 sm:w-56">
             <QtyStepper
               id="qty-kinnow-box"
-              label="Quantity"
+              label="Boxes"
               value={qty}
               onChange={setQty}
             />
