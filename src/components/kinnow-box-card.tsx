@@ -75,11 +75,11 @@ export function KinnowBoxCard({ products, onAdd }: KinnowBoxCardProps) {
                 onChange={setQty}
               />
               <Button
-                className="h-auto min-h-9 w-0 min-w-full whitespace-normal"
+                className="w-0 min-w-full"
                 size="lg"
                 onClick={() => onAdd(selected.id, qty)}
               >
-                Add {selected.sizeName} to cart
+                Add to cart
               </Button>
             </div>
           </div>
