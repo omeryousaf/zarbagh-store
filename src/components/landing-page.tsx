@@ -5,7 +5,6 @@ import { CrateGraphic } from "@/components/crate-graphic";
 import { HeroSlider } from "@/components/hero-slider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -139,23 +138,6 @@ export function LandingPage() {
               </p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="bg-background px-6 py-16 sm:px-8">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-xl">
-            <h2 className="text-3xl font-semibold tracking-tight">
-              The crate is the product.
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Open the shop to pack a crate, add a delivery address, and send
-              the order slip on WhatsApp. Nothing is charged on this site.
-            </p>
-          </div>
-          <Button size="lg" className="h-12 px-6 text-base" asChild>
-            <Link href="/shop">Shop the catalog</Link>
-          </Button>
         </div>
       </section>
 

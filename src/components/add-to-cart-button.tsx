@@ -20,7 +20,7 @@ export function AddToCartButton({
     <Button
       type="button"
       size="lg"
-      className="h-11 w-full rounded-full text-sm font-semibold tracking-[0.14em] uppercase"
+      className="w-full"
       aria-label={`Add ${productName} to cart`}
       onClick={() => {
         addStoredCartLine(productId, 1);
