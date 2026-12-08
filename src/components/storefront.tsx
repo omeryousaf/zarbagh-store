@@ -10,7 +10,6 @@ import {
 import { CartPanel } from "@/components/cart-panel";
 import { OrderSuccess } from "@/components/order-success";
 import { KinnowBoxCard } from "@/components/kinnow-box-card";
-import { ProductCard } from "@/components/product-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
@@ -88,7 +87,6 @@ export function Storefront({ products }: StorefrontProps) {
   const itemCount = lines.reduce((sum, line) => sum + line.qty, 0);
   const total = useMemo(() => cartTotal(lines), [lines]);
   const boxProducts = products.filter(isBoxProduct);
-  const otherProducts = products.filter((product) => !isBoxProduct(product));
 
   function addToCart(productId: string, qty: number) {
     setOrder(null);
@@ -214,24 +212,18 @@ export function Storefront({ products }: StorefrontProps) {
               <section className="flex flex-col gap-3">
                 <p className="text-sm text-muted-foreground">Catalogue</p>
                 <h1 className="text-3xl font-semibold tracking-tight">
-                  Shop kinnow crates and kilos.
+                  Shop kinnow boxes.
                 </h1>
                 <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-                  Prices in Pakistani rupees. Pack a crate, add a delivery point,
-                  and send the packing slip on WhatsApp. No payment is taken on
-                  this site — Zarbagh confirms before the fruit leaves Bhalwal.
+                  Prices in Pakistani rupees. Pick a size, add a delivery
+                  point, and send the packing slip on WhatsApp. No payment is
+                  taken on this site — Zarbagh confirms before the fruit leaves
+                  Bhalwal.
                 </p>
               </section>
 
-              <section id="catalog" className="grid gap-6 sm:grid-cols-2">
+              <section id="catalog">
                 <KinnowBoxCard products={boxProducts} onAdd={addToCart} />
-                {otherProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onAdd={addToCart}
-                  />
-                ))}
               </section>
             </div>
           </div>

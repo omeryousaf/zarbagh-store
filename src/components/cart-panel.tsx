@@ -50,8 +50,8 @@ export function CartPanel({
         <ShoppingBasket />
         <AlertTitle>Your crate is empty</AlertTitle>
         <AlertDescription>
-          Add loose fruit or a crate from the catalogue. Quantity is set on each
-          pack, then you can change it here before checkout.
+          Add a kinnow box from the catalogue. Quantity is set on the pack,
+          then you can change it here before checkout.
         </AlertDescription>
       </Alert>
     );

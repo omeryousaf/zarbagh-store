@@ -32,7 +32,7 @@ export function KinnowBoxCard({ products, onAdd }: KinnowBoxCardProps) {
   }
 
   return (
-    <Card id="kinnow-box" className="scroll-mt-24 bg-background sm:col-span-2">
+    <Card id="kinnow-box" className="scroll-mt-24 bg-background">
       <CardHeader>
         <p className="text-sm text-muted-foreground">{selected.grade}</p>
         <CardTitle className="text-lg">Kinnow box</CardTitle>
