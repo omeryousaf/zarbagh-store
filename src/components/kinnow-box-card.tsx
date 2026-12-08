@@ -66,20 +66,22 @@ export function KinnowBoxCard({ products, onAdd }: KinnowBoxCardProps) {
               </span>
             </p>
           </div>
-          <div className="flex w-full flex-col gap-3 sm:w-56">
-            <QtyStepper
-              id="qty-kinnow-box"
-              label="Boxes"
-              value={qty}
-              onChange={setQty}
-            />
-            <Button
-              className="w-full"
-              size="lg"
-              onClick={() => onAdd(selected.id, qty)}
-            >
-              Add {selected.sizeName} to cart
-            </Button>
+          <div className="w-full sm:w-auto">
+            <div className="inline-flex flex-col items-stretch gap-3">
+              <QtyStepper
+                id="qty-kinnow-box"
+                label="Boxes"
+                value={qty}
+                onChange={setQty}
+              />
+              <Button
+                className="h-auto min-h-9 w-0 min-w-full whitespace-normal"
+                size="lg"
+                onClick={() => onAdd(selected.id, qty)}
+              >
+                Add {selected.sizeName} to cart
+              </Button>
+            </div>
           </div>
         </div>
 
