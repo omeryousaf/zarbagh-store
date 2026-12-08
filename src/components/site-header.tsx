@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: "#", label: "Our Story" },
   { href: "/shop", label: "Shop" },
   { href: "#", label: "Recipes" },
-  { href: "#", label: "Shipping & Returns" },
+  { href: "#", label: "Shipping" },
   { href: "#", label: "Contact Us" },
 ] as const;
 
