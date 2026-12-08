@@ -9,6 +9,8 @@ export type ProductImage = {
   alt: string;
 };
 
+export type BoxSizeName = "Large" | "Medium" | "Regular";
+
 export type Product = {
   id: string;
   name: string;
@@ -21,6 +23,15 @@ export type Product = {
   bestFor: string;
   image?: ProductImage;
   featured?: boolean;
+  sizeName?: BoxSizeName;
+  fruitCount?: number;
+};
+
+export type BoxProduct = Product & {
+  sizeName: BoxSizeName;
+  fruitCount: number;
+  image: ProductImage;
+  unitLabel: "box";
 };
 
 export const products: Product[] = [
@@ -36,6 +47,8 @@ export const products: Product[] = [
     bestFor: "Gifting and fresh juice",
     image: SHOP_BANNERS.large,
     featured: true,
+    sizeName: "Large",
+    fruitCount: 48,
   },
   {
     id: "kinnow-box-medium",
@@ -50,6 +63,8 @@ export const products: Product[] = [
     bestFor: "Families and lunchboxes",
     image: SHOP_BANNERS.medium,
     featured: true,
+    sizeName: "Medium",
+    fruitCount: 54,
   },
   {
     id: "kinnow-box-regular",
@@ -63,6 +78,8 @@ export const products: Product[] = [
     bestFor: "Sharing through the season",
     image: SHOP_BANNERS.regular,
     featured: true,
+    sizeName: "Regular",
+    fruitCount: 60,
   },
   {
     id: "loose-a",
@@ -128,6 +145,15 @@ export const products: Product[] = [
 
 export function getProduct(id: string): Product | undefined {
   return products.find((product) => product.id === id);
+}
+
+export function isBoxProduct(product: Product): product is BoxProduct {
+  return (
+    product.unitLabel === "box" &&
+    product.sizeName != null &&
+    product.fruitCount != null &&
+    product.image != null
+  );
 }
 
 export const featuredProducts = products.filter((product) => product.featured);

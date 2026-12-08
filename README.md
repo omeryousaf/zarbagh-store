@@ -1,6 +1,6 @@
 # Zarbagh store
 
-A website for buying kinnow (citrus) from **Zarbagh**. The home page is a marketing landing; the shop is where buyers pack a cart and send a packing slip on WhatsApp. There is no login, database, or payment on the site.
+A website for buying kinnow (citrus) from **Zarbagh**. The home page is a marketing landing; the shop is where buyers pack a cart and send an order slip on WhatsApp. There is no login, database, or payment on the site.
 
 Open this folder in Cursor or VS Code:
 
@@ -28,7 +28,7 @@ Live site: [https://zarbaghpk.com/](https://zarbaghpk.com/) (GitHub Pages custom
 
 Pushes to `main` build a static export on GitHub Actions and deploy to Pages. If the site is 404, open the repo **Settings → Pages** and set **Source** to **GitHub Actions**.
 
-To enable **Send to Zarbagh on WhatsApp**, set `NEXT_PUBLIC_ZARBAGH_WHATSAPP` in `.env.local` (digits with country code, no plus) and the same name as a GitHub Actions secret for Pages. Without it, Place order still builds the packing slip.
+To enable **Send to Zarbagh on WhatsApp**, set `NEXT_PUBLIC_ZARBAGH_WHATSAPP` in `.env.local` (digits with country code, no plus) and the same name as a GitHub Actions secret for Pages. Without it, Place order still builds the order slip.
 
 ## What this slice includes
 

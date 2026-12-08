@@ -9,7 +9,7 @@ import {
 } from "@/components/checkout-form";
 import { CartPanel } from "@/components/cart-panel";
 import { OrderSuccess } from "@/components/order-success";
-import { ProductCard } from "@/components/product-card";
+import { KinnowBoxCard } from "@/components/kinnow-box-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
@@ -36,7 +36,7 @@ import {
   type CartLine,
   type PlacedOrder,
 } from "@/lib/order";
-import { getProduct, type Product } from "@/lib/products";
+import { getProduct, isBoxProduct, type Product } from "@/lib/products";
 
 const emptyForm: CheckoutValues = {
   name: "",
@@ -59,6 +59,10 @@ export function Storefront({ products }: StorefrontProps) {
   const [form, setForm] = useState<CheckoutValues>(emptyForm);
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [order, setOrder] = useState<PlacedOrder | null>(null);
+  const [highlight, setHighlight] = useState<{
+    productId: string;
+    at: number;
+  } | null>(null);
 
   useEffect(() => {
     setLines(readStoredCart());
@@ -72,12 +76,22 @@ export function Storefront({ products }: StorefrontProps) {
     writeStoredCart(lines);
   }, [cartReady, lines]);
 
+  useEffect(() => {
+    if (!highlight) {
+      return;
+    }
+    const timer = window.setTimeout(() => setHighlight(null), 2500);
+    return () => window.clearTimeout(timer);
+  }, [highlight]);
+
   const itemCount = lines.reduce((sum, line) => sum + line.qty, 0);
   const total = useMemo(() => cartTotal(lines), [lines]);
+  const boxProducts = products.filter(isBoxProduct);
 
   function addToCart(productId: string, qty: number) {
     setOrder(null);
     setErrors({});
+    setHighlight({ productId, at: Date.now() });
     setLines((current) => {
       const existing = current.find((line) => line.productId === productId);
       if (!existing) {
@@ -100,6 +114,9 @@ export function Storefront({ products }: StorefrontProps) {
   }
 
   function removeLine(productId: string) {
+    setHighlight((current) =>
+      current?.productId === productId ? null : current,
+    );
     setLines((current) =>
       current.filter((line) => line.productId !== productId),
     );
@@ -193,25 +210,20 @@ export function Storefront({ products }: StorefrontProps) {
           <div className="bg-paper lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-10 sm:px-8 lg:max-w-none">
               <section className="flex flex-col gap-3">
-                <p className="text-sm text-muted-foreground">Catalogue</p>
+                <p className="text-sm text-muted-foreground">Catalog</p>
                 <h1 className="text-3xl font-semibold tracking-tight">
-                  Shop kinnow crates and kilos.
+                  Shop kinnow boxes.
                 </h1>
                 <p className="max-w-2xl text-base leading-7 text-muted-foreground">
-                  Prices in Pakistani rupees. Pack a crate, add a delivery point,
-                  and send the packing slip on WhatsApp. No payment is taken on
-                  this site — Zarbagh confirms before the fruit leaves Bhalwal.
+                  Prices in Pakistani rupees. Pick a size, add a delivery
+                  point, and send the order slip on WhatsApp. No payment is
+                  taken on this site — Zarbagh confirms before the fruit leaves
+                  Bhalwal.
                 </p>
               </section>
 
-              <section id="catalog" className="grid gap-6 sm:grid-cols-2">
-                {products.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onAdd={addToCart}
-                  />
-                ))}
+              <section id="catalog">
+                <KinnowBoxCard products={boxProducts} onAdd={addToCart} />
               </section>
             </div>
           </div>
@@ -226,7 +238,7 @@ export function Storefront({ products }: StorefrontProps) {
                 <CardTitle>Your cart</CardTitle>
                 <CardDescription>
                   {order
-                    ? "Packed. See the slip below."
+                    ? "Packed. See the order slip below."
                     : itemCount === 0
                       ? "Nothing packed yet."
                       : `${itemCount} item${itemCount === 1 ? "" : "s"} · ${formatPkr(total)}`}
@@ -236,6 +248,8 @@ export function Storefront({ products }: StorefrontProps) {
                 {order ? null : (
                   <CartPanel
                     lines={lines}
+                    highlightedId={highlight?.productId}
+                    highlightAt={highlight?.at}
                     onQtyChange={setLineQty}
                     onRemove={removeLine}
                   />
@@ -248,7 +262,7 @@ export function Storefront({ products }: StorefrontProps) {
                 <CardTitle>{order ? "Order received" : "Checkout"}</CardTitle>
                 <CardDescription>
                   {order
-                    ? "Keep this packing slip, then send it on WhatsApp."
+                    ? "Keep this order slip, then send it on WhatsApp."
                     : "Name, phone, city, and delivery address. Quantities come from your cart."}
                 </CardDescription>
               </CardHeader>

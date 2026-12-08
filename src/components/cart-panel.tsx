@@ -1,6 +1,7 @@
 "use client";
 
 import { ShoppingBasket, Trash2 } from "lucide-react";
+import { useEffect } from "react";
 
 import { QtyStepper } from "@/components/qty-stepper";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -9,14 +10,23 @@ import { Separator } from "@/components/ui/separator";
 import { formatPkr, formatQty } from "@/lib/format";
 import type { CartLine } from "@/lib/order";
 import { getProduct } from "@/lib/products";
+import { cn } from "@/lib/utils";
 
 type CartPanelProps = {
   lines: CartLine[];
+  highlightedId?: string;
+  highlightAt?: number;
   onQtyChange: (productId: string, qty: number) => void;
   onRemove: (productId: string) => void;
 };
 
-export function CartPanel({ lines, onQtyChange, onRemove }: CartPanelProps) {
+export function CartPanel({
+  lines,
+  highlightedId,
+  highlightAt,
+  onQtyChange,
+  onRemove,
+}: CartPanelProps) {
   const resolved = lines.flatMap((line) => {
     const product = getProduct(line.productId);
     if (!product) {
@@ -26,14 +36,22 @@ export function CartPanel({ lines, onQtyChange, onRemove }: CartPanelProps) {
   });
   const total = resolved.reduce((sum, line) => sum + line.lineTotal, 0);
 
+  useEffect(() => {
+    if (!highlightedId) {
+      return;
+    }
+    const line = document.getElementById(`cart-line-${highlightedId}`);
+    line?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [highlightedId, highlightAt]);
+
   if (resolved.length === 0) {
     return (
       <Alert>
         <ShoppingBasket />
         <AlertTitle>Your crate is empty</AlertTitle>
         <AlertDescription>
-          Add loose fruit or a crate from the catalogue. Quantity is set on each
-          pack, then you can change it here before checkout.
+          Add a kinnow box from the catalog. Quantity is set on the pack,
+          then you can change it here before checkout.
         </AlertDescription>
       </Alert>
     );
@@ -43,7 +61,19 @@ export function CartPanel({ lines, onQtyChange, onRemove }: CartPanelProps) {
     <div className="flex flex-col gap-4">
       <ul className="flex flex-col gap-4">
         {resolved.map((line) => (
-          <li key={line.productId} className="flex flex-col gap-2">
+          <li
+            key={line.productId}
+            id={`cart-line-${line.productId}`}
+            data-highlighted={
+              line.productId === highlightedId ? "true" : undefined
+            }
+            className={cn(
+              "-mx-2 flex flex-col gap-2 rounded-lg p-2 transition-[background-color,box-shadow] duration-300",
+              line.productId === highlightedId
+                ? "bg-secondary ring-2 ring-primary"
+                : "ring-2 ring-transparent",
+            )}
+          >
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-start gap-3">
                 {line.product.image ? (
