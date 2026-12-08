@@ -216,7 +216,7 @@ export function Storefront({ products }: StorefrontProps) {
                 </h1>
                 <p className="max-w-2xl text-base leading-7 text-muted-foreground">
                   Prices in Pakistani rupees. Pick a size, add a delivery
-                  point, and send the packing slip on WhatsApp. No payment is
+                  point, and send the order slip on WhatsApp. No payment is
                   taken on this site — Zarbagh confirms before the fruit leaves
                   Bhalwal.
                 </p>
@@ -238,7 +238,7 @@ export function Storefront({ products }: StorefrontProps) {
                 <CardTitle>Your cart</CardTitle>
                 <CardDescription>
                   {order
-                    ? "Packed. See the slip below."
+                    ? "Packed. See the order slip below."
                     : itemCount === 0
                       ? "Nothing packed yet."
                       : `${itemCount} item${itemCount === 1 ? "" : "s"} · ${formatPkr(total)}`}
@@ -262,7 +262,7 @@ export function Storefront({ products }: StorefrontProps) {
                 <CardTitle>{order ? "Order received" : "Checkout"}</CardTitle>
                 <CardDescription>
                   {order
-                    ? "Keep this packing slip, then send it on WhatsApp."
+                    ? "Keep this order slip, then send it on WhatsApp."
                     : "Name, phone, city, and delivery address. Quantities come from your cart."}
                 </CardDescription>
               </CardHeader>

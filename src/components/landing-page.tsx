@@ -150,7 +150,7 @@ export function LandingPage() {
             </h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               Open the shop to pack a crate, add a delivery address, and send
-              the packing slip on WhatsApp. Nothing is charged on this site.
+              the order slip on WhatsApp. Nothing is charged on this site.
             </p>
           </div>
           <Button size="lg" className="h-12 px-6 text-base" asChild>

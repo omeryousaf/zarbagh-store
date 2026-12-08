@@ -224,7 +224,7 @@ export function CheckoutForm({
         Place order
       </Button>
       <p className="text-xs text-muted-foreground">
-        No payment is taken here. After you place the order, send the packing
+        No payment is taken here. After you place the order, send the order
         slip on WhatsApp so the packing table sees it.
       </p>
     </form>
