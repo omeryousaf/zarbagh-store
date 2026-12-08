@@ -49,7 +49,7 @@ export function KinnowBoxCard({ products, onAdd }: KinnowBoxCardProps) {
             width={selected.image.width}
             height={selected.image.height}
             decoding="async"
-            className="size-28 shrink-0 rounded-lg object-cover sm:size-40"
+            className="size-36 shrink-0 rounded-lg object-cover sm:size-52"
           />
           <div className="min-w-0 flex-1 sm:flex-none">
             <p className="text-5xl font-semibold tracking-tight text-orchard tabular-nums">
