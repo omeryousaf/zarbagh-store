@@ -42,7 +42,7 @@ export function KinnowBoxCard({ products, onAdd }: KinnowBoxCardProps) {
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-4">
-        <div className="flex items-start gap-4">
+        <div className="flex flex-wrap items-start gap-4">
           <img
             src={selected.image.src}
             alt={selected.image.alt}
@@ -51,22 +51,22 @@ export function KinnowBoxCard({ products, onAdd }: KinnowBoxCardProps) {
             decoding="async"
             className="size-28 shrink-0 rounded-lg object-cover sm:size-40"
           />
-          <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-none sm:w-56">
-            <div>
-              <p className="text-5xl font-semibold tracking-tight text-orchard tabular-nums">
-                {selected.fruitCount}
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                kinnows in this box
-              </p>
-              <p className="mt-1 text-base font-medium">{selected.sizeName}</p>
-            </div>
-            <p className="text-2xl font-semibold tracking-tight text-primary">
+          <div className="min-w-0 flex-1 sm:flex-none">
+            <p className="text-5xl font-semibold tracking-tight text-orchard tabular-nums">
+              {selected.fruitCount}
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              kinnows in this box
+            </p>
+            <p className="mt-1 text-base font-medium">{selected.sizeName}</p>
+            <p className="mt-2 text-2xl font-semibold tracking-tight text-primary">
               {formatPkr(selected.pricePkr)}
               <span className="ml-1 text-sm font-normal text-muted-foreground">
                 / {selected.unitLabel}
               </span>
             </p>
+          </div>
+          <div className="flex w-full flex-col gap-3 sm:w-56">
             <QtyStepper
               id="qty-kinnow-box"
               label="Quantity"
