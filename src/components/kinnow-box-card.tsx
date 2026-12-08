@@ -104,7 +104,7 @@ export function KinnowBoxCard({ products, onAdd }: KinnowBoxCardProps) {
                   aria-checked={isSelected}
                   aria-label={`${product.sizeName}, ${product.fruitCount} kinnows`}
                   className={cn(
-                    "flex flex-col items-center gap-1 rounded-lg bg-paper p-2 text-center ring-1 ring-border transition-shadow sm:flex-row sm:gap-2 sm:text-left",
+                    "flex cursor-pointer flex-col items-center gap-1 rounded-lg bg-paper p-2 text-center ring-1 ring-border transition-shadow sm:flex-row sm:gap-2 sm:text-left",
                     "focus-visible:ring-3 focus-visible:ring-ring/50",
                     isSelected && "ring-2 ring-primary",
                   )}
