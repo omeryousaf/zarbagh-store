@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { shopWhatsAppDigits } from "@/lib/order";
+import { formatPkPhone, shopWhatsAppDigits } from "@/lib/order";
 
 const EMAIL = "info@zarbaghpk.com";
 const INSTAGRAM_HREF = "https://www.instagram.com/zarbaghfarms/";
@@ -13,19 +13,11 @@ const EXPLORE_LINKS = [
   { href: "/shop", label: "Shop" },
   { href: "#", label: "Recipes" },
   { href: "/shipping", label: "Shipping & Returns" },
-  { href: "#", label: "Contact Us" },
+  { href: "/contact", label: "Contact Us" },
 ] as const;
 
 const linkClass =
   "text-sm tracking-wide text-orchard transition-colors hover:text-kinnow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orchard";
-
-function formatPkPhone(digits: string): string {
-  if (digits.startsWith("92") && digits.length >= 12) {
-    const local = `0${digits.slice(2)}`;
-    return `${local.slice(0, 4)} ${local.slice(4)}`;
-  }
-  return digits;
-}
 
 function FooterNavLink({
   href,
