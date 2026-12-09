@@ -202,7 +202,8 @@ export function Storefront({ products }: StorefrontProps) {
   }
 
   return (
-    <div className="flex min-h-full flex-col lg:h-dvh">
+    <div className="flex min-h-full flex-col">
+      <div className="flex min-h-0 flex-col lg:h-dvh">
       <SiteHeader cartCount={itemCount} />
 
       <main className="flex min-h-0 flex-1 flex-col lg:overflow-hidden">
@@ -301,6 +302,7 @@ export function Storefront({ products }: StorefrontProps) {
         </aside>
         </div>
       </main>
+      </div>
 
       <SiteFooter />
 
