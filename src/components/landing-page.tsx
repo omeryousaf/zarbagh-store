@@ -57,12 +57,12 @@ export function LandingPage() {
               graded by size and packed in boxes made to protect them and to be
               gifted.
             </p>
-            <a
-              href="#"
+            <Link
+              href="/our-story"
               className="w-fit text-sm font-medium text-orchard underline-offset-4 hover:text-kinnow hover:underline"
             >
               Read our story →
-            </a>
+            </Link>
           </div>
           <img
             src={ORCHARD_INTRO.src}

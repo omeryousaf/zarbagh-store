@@ -9,7 +9,7 @@ const FACEBOOK_HREF = "https://www.facebook.com/zarbaghfarms";
 const SOCIAL_HANDLE = "@zarbaghfarms";
 
 const EXPLORE_LINKS = [
-  { href: "#", label: "Our Story" },
+  { href: "/our-story", label: "Our Story" },
   { href: "/shop", label: "Shop" },
   { href: "#", label: "Recipes" },
   { href: "/shipping", label: "Shipping & Returns" },
