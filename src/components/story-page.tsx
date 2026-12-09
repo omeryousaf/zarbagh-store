@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
-import { ORCHARD_INTRO, STORY_GOLDEN_GARDEN } from "@/lib/artwork";
+import { STORY_GOLDEN_GARDEN } from "@/lib/artwork";
 
 const BELIEFS = [
   {
@@ -57,24 +57,12 @@ export function StoryPage() {
       <SiteHeader />
 
       <main className="flex flex-1 flex-col">
-        <section className="relative isolate h-56 overflow-hidden sm:h-72 lg:h-80">
-          <img
-            src={ORCHARD_INTRO.src}
-            alt={ORCHARD_INTRO.alt}
-            width={ORCHARD_INTRO.width}
-            height={ORCHARD_INTRO.height}
-            decoding="async"
-            className="absolute inset-0 size-full object-cover"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-orchard/55"
-          />
-          <div className="relative z-10 flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
-            <h1 className="font-display text-3xl font-semibold tracking-[0.18em] text-white uppercase sm:text-5xl">
+        <section className="bg-background">
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-3 px-6 py-12 text-center sm:px-8 sm:py-16">
+            <h1 className="font-display text-3xl font-semibold tracking-[0.18em] text-orchard uppercase sm:text-5xl">
               Our Story
             </h1>
-            <p className="text-[0.7rem] font-medium tracking-[0.22em] text-white/90 uppercase sm:text-xs">
+            <p className="text-[0.7rem] font-medium tracking-[0.22em] text-leaf uppercase sm:text-xs">
               Zar means gold. Bagh means garden.
             </p>
           </div>
