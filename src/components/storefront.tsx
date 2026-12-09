@@ -202,12 +202,12 @@ export function Storefront({ products }: StorefrontProps) {
   }
 
   return (
-    <div className="flex min-h-full flex-col lg:h-dvh">
+    <div className="flex min-h-full flex-col">
       <SiteHeader cartCount={itemCount} />
 
-      <main className="flex min-h-0 flex-1 flex-col lg:overflow-hidden">
-        <div className="flex min-h-0 flex-1 flex-col lg:mx-auto lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_24rem] lg:overflow-hidden">
-          <div className="bg-paper lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
+      <main className="flex flex-1 flex-col">
+        <div className="flex flex-1 flex-col lg:mx-auto lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-[minmax(0,1fr)_24rem]">
+          <div className="bg-paper">
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-6 py-10 sm:px-8 lg:max-w-none">
               <section className="flex flex-col gap-3">
                 <p className="text-sm text-muted-foreground">Catalog</p>
@@ -230,7 +230,7 @@ export function Storefront({ products }: StorefrontProps) {
 
           <aside
             id="order"
-            className="bg-background px-6 py-10 sm:px-8 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:px-6"
+            className="bg-background px-6 py-10 sm:px-8 lg:px-6"
           >
             <div className="flex flex-col gap-4">
             <Card className="bg-paper">
