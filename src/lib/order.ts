@@ -147,6 +147,14 @@ export function shopWhatsAppDigits(): string | null {
   return digits;
 }
 
+export function formatPkPhone(digits: string): string {
+  if (digits.startsWith("92") && digits.length >= 12) {
+    const local = `0${digits.slice(2)}`;
+    return `${local.slice(0, 4)} ${local.slice(4)}`;
+  }
+  return digits;
+}
+
 export function orderWhatsAppUrl(order: PlacedOrder): string | null {
   const digits = shopWhatsAppDigits();
   if (!digits) {

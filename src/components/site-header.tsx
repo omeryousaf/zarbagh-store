@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
   { href: "#", label: "Recipes" },
   { href: "/shipping", label: "Shipping" },
-  { href: "#", label: "Contact Us" },
+  { href: "/contact", label: "Contact Us" },
 ] as const;
 
 type SiteHeaderProps = {
