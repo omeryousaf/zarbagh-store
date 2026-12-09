@@ -33,7 +33,7 @@ const ENQUIRY_TYPES = [
   { id: "order", label: "Order" },
   { id: "bulk", label: "Bulk / wholesale" },
   { id: "gifting", label: "Corporate gifting" },
-  { id: "refund", label: "Refund My Order" },
+  { id: "refund", label: "Refund" },
   { id: "other", label: "Other" },
 ] as const;
 
