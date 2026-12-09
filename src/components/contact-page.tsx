@@ -363,6 +363,11 @@ export function ContactPage({ whatsappDigits }: ContactPageProps) {
                   name="message"
                   rows={6}
                   className="min-h-32"
+                  placeholder={
+                    form.enquiry === "refund"
+                      ? "Please mention your order number and the reason for claiming a refund."
+                      : undefined
+                  }
                   value={form.message}
                   aria-invalid={Boolean(errors.message)}
                   onChange={(event) =>
