@@ -33,6 +33,7 @@ const ENQUIRY_TYPES = [
   { id: "order", label: "Order" },
   { id: "bulk", label: "Bulk / wholesale" },
   { id: "gifting", label: "Corporate gifting" },
+  { id: "refund", label: "Refund My Order" },
   { id: "other", label: "Other" },
 ] as const;
 
@@ -76,6 +77,9 @@ function enquiryFromSearch(raw: string): EnquiryId | "" {
     value === "corporate-gifting"
   ) {
     return "gifting";
+  }
+  if (value === "refund" || value === "refund-my-order") {
+    return "refund";
   }
   if (value === "other") {
     return "other";
