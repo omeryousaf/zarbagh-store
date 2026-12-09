@@ -2,6 +2,7 @@ import boxJpeg from "@/assets/box.jpeg";
 import heroMixedCitrus from "@/assets/hero-mixed-citrus.jpg";
 import heroZarbaghBox from "@/assets/hero-zarbagh-box.jpg";
 import orchardIntro from "@/assets/orchard-1200x800.jpg";
+import storyGoldenGarden from "@/assets/story-golden-garden.jpg";
 import shopKinnow48 from "@/assets/shop-kinnow-48.jpg";
 import shopKinnow54 from "@/assets/shop-kinnow-54.jpg";
 import shopKinnow60 from "@/assets/shop-kinnow-60.jpg";
@@ -35,6 +36,13 @@ export const ORCHARD_INTRO = {
   width: orchardIntro.width,
   height: orchardIntro.height,
   alt: "Rows of kinnow trees in a Bhalwal orchard",
+} as const;
+
+export const STORY_GOLDEN_GARDEN = {
+  src: storyGoldenGarden.src,
+  width: storyGoldenGarden.width,
+  height: storyGoldenGarden.height,
+  alt: "Ripe kinnows on the tree in a Bhalwal orchard",
 } as const;
 
 export const SHOP_BANNERS = {

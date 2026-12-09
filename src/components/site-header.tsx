@@ -8,7 +8,7 @@ import { useId, useState, type ReactNode } from "react";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "#", label: "Our Story" },
+  { href: "/our-story", label: "Our Story" },
   { href: "/shop", label: "Shop" },
   { href: "#", label: "Recipes" },
   { href: "/shipping", label: "Shipping" },
