@@ -5,7 +5,8 @@ import { shopWhatsAppDigits } from "@/lib/order";
 
 const EMAIL = "info@zarbaghpk.com";
 const INSTAGRAM_HREF = "https://www.instagram.com/zarbaghfarms/";
-const INSTAGRAM_HANDLE = "@zarbaghfarms";
+const FACEBOOK_HREF = "https://www.facebook.com/zarbaghfarms";
+const SOCIAL_HANDLE = "@zarbaghfarms";
 
 const EXPLORE_LINKS = [
   { href: "#", label: "Our Story" },
@@ -61,6 +62,26 @@ function InstagramIcon({ className }: { className?: string }) {
       <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.35" cy="6.65" r="0.85" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" />
+      <path
+        fill="currentColor"
+        stroke="none"
+        d="M13.4 19.4v-6.6h2.15l.32-2.45H13.4V8.7c0-.66.18-1.1 1.16-1.1h1.24V5.4A14.6 14.6 0 0 0 13.6 5.2c-2.06 0-3.47 1.22-3.47 3.47v1.68H8.3v2.45h1.83v6.6H13.4Z"
+      />
     </svg>
   );
 }
@@ -148,16 +169,32 @@ export function SiteFooter() {
             <h2 className="text-[0.7rem] font-medium tracking-[0.28em] text-leaf uppercase">
               Follow
             </h2>
-            <a
-              href={INSTAGRAM_HREF}
-              className={`${linkClass} mt-4 inline-flex items-center gap-2`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Zarbagh on Instagram"
-            >
-              <InstagramIcon className="size-5" />
-              <span>{INSTAGRAM_HANDLE}</span>
-            </a>
+            <ul className="mt-4 flex flex-col gap-2.5">
+              <li>
+                <a
+                  href={INSTAGRAM_HREF}
+                  className={`${linkClass} inline-flex items-center gap-2`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Zarbagh on Instagram"
+                >
+                  <InstagramIcon className="size-5" />
+                  <span>{SOCIAL_HANDLE}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={FACEBOOK_HREF}
+                  className={`${linkClass} inline-flex items-center gap-2`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Zarbagh on Facebook"
+                >
+                  <FacebookIcon className="size-5" />
+                  <span>{SOCIAL_HANDLE}</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
